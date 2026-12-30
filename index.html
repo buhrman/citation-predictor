@@ -9,8 +9,8 @@
 </style>
 <main><header><b>Harry Buhrman</b><a href="https://scholar.google.com/citations?user=wlOytxsAAAAJ&hl=en" target=_blank>Google Scholar ↗</a></header>
 <h1>Citation forecast · 2027</h1>
-<nav><small id=status></small><button id=refresh>Open Scholar ↗</button></nav>
-<details><summary>Import from Google Scholar without typing</summary>
+<nav><small id=status></small><button id=refresh>Check for updates</button></nav>
+<details><summary>Optional manual import</summary>
 <p>Drag <a id="bookmark" style="color:#93c5fd;text-decoration:underline;cursor:grab">Update citations</a> to your bookmarks bar once per computer. Open your Scholar profile and click that bookmark. It reads the annual bars and opens this forecast with the updated counts.</p>
 <p>Alternatively, select all and copy your Scholar profile page, then paste it here.</p><textarea id="paste" placeholder="Paste the copied profile here" style="width:95%;padding:10px"></textarea><p id="feedback"></p></details>
 <section class=row><label>2026 total<input type=number min=0 id=prev></label><label>2027 citations so far<input type=number min=0 id=count placeholder="No reading"></label><label>Through<input type=date id=day min=2027-01-01 max=2027-12-31></label><label>Annual goal<input id=goal type=number min=1 value=2200></label></section>
@@ -21,10 +21,11 @@
 <b id=pace></b><progress id=meter></progress>
 <details><summary>How the forecast works</summary><p>Before the first reading, the estimate holds 2026’s pace constant. During 2027, the forecast averages your observed daily rate with 60 days at last year's pace, then applies that rate to the remaining days. The 60-day weight is a heuristic. Linear pace uses only this year's count divided by elapsed days × 365. Both count the selected day as complete. Scholar may index citations late.</p></details>
 <details><summary>Edit earlier years</summary><div id=history></div></details>
-<p>History edits apply to this view. Import again to refresh the figures. Each browser stores its own last reading. The goal is saved locally when available.</p></section></main>
+<p>History edits apply to this view. GitHub checks Scholar every six hours. Opening this page loads the latest successful reading. Each browser stores its own last reading. The goal is saved locally when available.</p></section></main>
 <script >const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString('en-US')
 const today=new Date(),date=new Date(+today-today.getTimezoneOffset()*60000).toISOString().slice(0,10)
 let data=Object.fromEntries([46,44,34,56,37,123,131,176,220,190,291,267,294,336,374,344,366,314,386,399,433,511,439,520,373,531,608,693,635,730,775,1060,1439,2025].map((n,i)=>[1993+i,n])),all=true,live=false
+let edited=false, checked=0
 let stamp='2026-12-30'
 function importBars(){
  if(location.hostname!=='scholar.google.com'||new URLSearchParams(location.search).get('user')!=='wlOytxsAAAAJ')return alert('Open Harry Buhrman’s Google Scholar profile first.')
@@ -44,25 +45,49 @@ $('paste').onpaste=e=>{
  location.reload()
 }
 try{
- const saved=location.hash?{d:JSON.parse(decodeURIComponent(location.hash.slice(1))),stamp:date}:JSON.parse(localStorage.getItem('hb27'))
+ const saved=location.hash?{d:JSON.parse(decodeURIComponent(location.hash.slice(1))),stamp:date,checked:new Date().toISOString()}:JSON.parse(localStorage.getItem('hb27'))
  const d=saved.d
- if(Object.keys(data).every(y=>Number.isSafeInteger(d[y])&&d[y]>=0)&&Object.keys(d).every(y=>/^\d{4}$/.test(y)&&Number.isSafeInteger(d[y])&&d[y]>=0)){data=d;live=true;stamp=saved.stamp
+ if(Object.keys(data).every(y=>Number.isSafeInteger(d[y])&&d[y]>=0)&&Object.keys(d).every(y=>/^\d{4}$/.test(y)&&Number.isSafeInteger(d[y])&&d[y]>=0)){data=d;live=true;stamp=saved.stamp;checked=Date.parse(saved.checked)||0
  localStorage.setItem('hb27',JSON.stringify(saved))
  history.replaceState(null,'',location.pathname)}
 }catch{}
 $('status').textContent=(live?'Scholar import · '+stamp:(location.hash?'Import failed · ':'')+'Saved Scholar snapshot · 30 Dec 2026')+(stamp<'2027'?' · 2026 provisional':data[2027]==null?' · No 2027 bar':'')
+function populate(){
 $('prev').value=data[2026]
 $('count').value=data[2027]??''
 $('day').value=(data[2027]!=null?stamp:date).slice(0,4)==='2027'?(data[2027]!=null?stamp:date):date<'2027'?'2027-01-01':'2027-12-31'
-try{$('goal').value=localStorage.goal||2200}catch{}
 $('history').innerHTML=Object.keys(data).filter(y=>y<2026).map(y=>'<label>'+y+'<input min=0 type=number data-year="'+y+'" value="'+data[y]+'"></label>').join('')
-$('refresh').onclick=()=>location.href='https://scholar.google.com/citations?user=wlOytxsAAAAJ&hl=en'
+}
+populate()
+try{$('goal').value=localStorage.goal||2200}catch{}
+$('refresh').onclick=()=>sync(true)
+async function sync(force=false){
+ const button=$('refresh'),status=$('status')
+ button.disabled=true
+ button.textContent='Checking…'
+ const timer=new AbortController(),timeout=setTimeout(()=>timer.abort(),10000)
+ try{
+ const response=await fetch('https://raw.githubusercontent.com/buhrman/citation-predictor/main/scholar.json',{cache:'no-store',credentials:'omit',signal:timer.signal})
+ if(!response.ok)throw Error()
+ const reading=await response.json(),d=reading.d,t=Date.parse(reading.checked)
+ if(!Number.isFinite(t)||reading.checked.slice(0,10)!==reading.stamp||!Object.keys(data).every(y=>Number.isSafeInteger(d[y])&&d[y]>=0)||!Object.keys(d).every(y=>/^\d{4}$/.test(y)&&Number.isSafeInteger(d[y])&&d[y]>=0))throw Error()
+ if(edited&&!force)return
+ if(t>=checked){
+ data=d;stamp=reading.stamp;checked=t;edited=false
+ populate();render()
+ try{localStorage.setItem('hb27',JSON.stringify(reading))}catch{}
+ }else if(edited)return
+ status.textContent=(Date.now()-checked>12*3600000?'Older reading · ':'')+(checked>t?'Local import · ':'Scholar checked · ')+new Date(checked).toLocaleString()+(stamp<'2027'?' · 2026 provisional':data[2027]==null?' · No 2027 bar':'')
+ }catch{
+ if(!edited)status.textContent='Update unavailable · saved reading from '+stamp
+ }finally{clearTimeout(timeout);button.disabled=false;button.textContent='Check for updates'}
+}
 $('range').onclick=()=>{all=!all;$('range').textContent=all?'Recent years':'All years';render()}
 document.addEventListener('input',e=>{
  const t=e.target
  if(t.dataset.year&&t.validity.valid)data[t.dataset.year]=+t.value
  if(t.id==='goal'){try{localStorage.goal=t.value}catch{}}
- else $('status').textContent='Edited locally · import to restore Scholar data'
+ else if(t.id!=='paste'){edited=true;$('status').textContent='Edited locally · check for updates to restore Scholar data'}
  render()
 })
 function render(){
@@ -110,4 +135,5 @@ function render(){
  $('hint').textContent='2026 · '+fmt(p)+'   /   2027 · '+fmt(f)+(left?' estimated':'')
 }
 render()
+sync()
 </script></html>
