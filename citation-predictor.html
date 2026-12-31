@@ -313,18 +313,90 @@
       outline: none;
       border-color: #3b82f6;
     }
+  #scholar-tools{font:14px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;border:1px solid #334761;border-radius:16px;background:#1e293b;margin:0 0 16px;color:#cbd5e1;overflow:hidden;text-align:left}
+#scholar-tools b{color:#f1f5f9;font-weight:600}
+.scholar-main,.scholar-install{display:grid;grid-template-columns:198px 1fr;align-items:center;gap:21px;padding:18px 22px 10px}
+.scholar-install{padding-top:5px;padding-bottom:18px}
+#drag-tip{font-size:13px;color:#b1c2d8}
+#open-scholar,#bookmark{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 12px;border:1px solid #60a5fa;border-radius:9px;font-family:inherit;font-size:15px;line-height:1.3;font-weight:650;color:white;background:#2563d6;text-decoration:none;cursor:pointer}
+#open-scholar:hover{background:#1d54b9}
+#scholar-tools svg:not(.grip){width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#bookmark{font-size:14px;cursor:grab;background:#11383b;border:1px dashed #459e90;color:#79ebca;min-height:40px;-webkit-user-drag:element;touch-action:manipulation}
+#bookmark svg{pointer-events:none}
+#bookmark:hover{background:#134a47;border-color:#5eead4}
+#bookmark:active{cursor:grabbing}
+#bookmark .grip{width:11px;height:18px;color:#55bba9}
+#scholar-tools :focus-visible{outline:2px solid #93c5fd;outline-offset:3px}
+.scholar-meta{padding:9px 22px;display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;background:#172236;border-top:1px solid #334155}
+#scholar-tools #status{font-size:13px;line-height:1.45;color:#c2d1e4;font-weight:500;flex:1 1 270px}
+#scholar-tools #status[data-tone=good]{color:#6ee7b7}
+#scholar-tools #status[data-tone=warn],#feedback{color:#fcd78d}
+#help-toggle,#copy-code,#import-help summary,#import-help a{color:#93c5fd;background:none;font:600 13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;padding:0;border:0}
+#help-toggle:hover,#copy-code:hover{text-decoration:underline}
+#import-help{padding:4px 22px 18px;font-size:14px;border-top:1px solid #334155}
+#import-help p{margin:12px 0;color:#cbd5e1;font-size:14px}
+#import-help details{margin:10px 0 0}
+#import-help textarea{box-sizing:border-box;display:block;width:100%;margin-bottom:8px;background:#0f172a;color:#cbd5e1;border:1px solid #475569;border-radius:6px;padding:9px;font-size:14px;resize:vertical}
+@media(max-width:600px){
+.scholar-main,.scholar-install{grid-template-columns:1fr;gap:7px;padding:15px 16px 0}
+.scholar-install{padding-bottom:15px}
+.scholar-meta{padding:10px 16px}
+#import-help{padding:4px 16px 14px}
+#scholar-next,#drag-tip{font-size:13px}
+}
+
+#scholar-tools{margin-bottom:16px}
+.page-subtitle a{color:#93c5fd}
+@media(max-width:600px){.card{padding:16px}.input-field{width:100%}.profile-icon{display:none}.stat-val{font-size:1.2rem}.stats-row{grid-template-columns:repeat(2,1fr)}.yr-lbl:not(.now):not(:nth-child(5n+1)){visibility:hidden}.bars-grid{gap:2px}.legend{flex-wrap:wrap}}
   </style>
 </head>
 <body>
 
 <div class="container">
   <div class="page-title">📚 Scholar Citation Predictor</div>
-  <div class="page-subtitle">Linear year-end projection based on citations so far</div>
+  <div class="page-subtitle">Linear year-end projection · <a href="./">2027 forecast ↗</a></div>
+<div id="scholar-tools" aria-label="Update from Google Scholar" role="region">
+  <div class="scholar-main">
+    <button id="open-scholar" type="button" aria-describedby="scholar-next">
+      Open my citations
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L10 14m0-9H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
+    </button>
+    <div id="scholar-next">In the Scholar window, click <b>Update citations</b> in your browser’s bookmarks.</div>
+  </div>
+  <div class="scholar-install">
+    <a id="bookmark" draggable="true" aria-describedby="drag-tip">
+      <svg class="grip" viewBox="0 0 12 20" fill="currentColor" aria-hidden="true"><circle cx="3" cy="4" r="1.5"/><circle cx="9" cy="4" r="1.5"/><circle cx="3" cy="10" r="1.5"/><circle cx="9" cy="10" r="1.5"/><circle cx="3" cy="16" r="1.5"/><circle cx="9" cy="16" r="1.5"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V5c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2v16l-7-5z"/></svg>Update citations</a>
+    <div id="drag-tip"><b>First time?</b> Drag this link to your bookmarks bar. In Safari, use the Favorites bar.</div>
+  </div>
+  <div class="scholar-meta">
+    <span id="status" role="status" aria-live="polite"></span>
+    <button id="help-toggle" type="button" aria-expanded="false" aria-controls="import-help">Setup &amp; help</button>
+  </div>
+  <div id="import-help" hidden>
+    <p>In Safari, choose <b>View → Show Favorites Bar</b> if the bar is hidden. Drag the green link above to it once. If you already have the older bookmark, replace it to send the numbers back to this window.</p>
+    <p>Choose <b>Open my citations</b>. When the chart loads, use the saved bookmark from the bar or the <b>Bookmarks</b> menu while Scholar is active. If the window is blocked, <a id="scholar-tab" href="https://scholar.google.com/citations?user=wlOytxsAAAAJ&amp;hl=en" target="_blank" rel="noopener">open Scholar in a tab</a>.</p>
+    <p>Only the annual counts are imported. They stay in this browser. You can also enter the count by hand.</p>
+    <details>
+      <summary>Can’t drag the bookmark?</summary>
+      <p>Bookmark this page normally, name it <b>Update citations</b>, then edit that bookmark and replace its address with the code below. Run it only on Harry Buhrman’s Scholar profile.</p>
+      <textarea id="bookmark-code" aria-label="Update citations bookmark address" readonly rows="2" spellcheck="false"></textarea>
+      <button id="copy-code" type="button">Copy bookmark address</button>
+    </details>
+    <details>
+      <summary>Paste the Scholar chart instead</summary>
+      <p>Select all on your Scholar profile, copy it and paste here. The copied page must include the annual chart.</p>
+      <textarea id="paste" aria-label="Paste Scholar profile" rows="2" placeholder="Paste the copied profile here"></textarea>
+      <div id="feedback" role="status"></div>
+    </details>
+  </div>
+</div>
+
 
   <div class="card input-card">
     <div class="input-label">
       <div class="input-label-title">Citations so far in <span id="year-lbl-1">2026</span></div>
-      <div class="input-label-sub">Read this number off your Scholar profile and type it in</div>
+      <div class="input-label-sub">Use the bookmark above or type a count here</div>
     </div>
     <input id="ytd" class="input-field" type="number" min="0" step="1" value="0" inputmode="numeric">
   </div>
@@ -349,14 +421,15 @@
 
   // ─── Config ───────────────────────────────────────────────────────────────
   const CHART_H = 180;
-  const TODAY   = new Date();
+  let TODAY = new Date();
+  let imported = false;
   const CUR_YEAR = TODAY.getFullYear();
   document.getElementById('year-lbl-1').textContent = CUR_YEAR;
 
   function yearProgress() {
     const start = new Date(CUR_YEAR, 0, 1);
     const end   = new Date(CUR_YEAR + 1, 0, 1);
-    return (TODAY - start) / (end - start);
+    return Math.max(1 / (end - start), (TODAY - start) / (end - start));
   }
   const fmt = n => n == null ? '—' : Math.round(n).toLocaleString();
 
@@ -407,7 +480,7 @@
     }
 
     const todayStr = TODAY.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    const totalAll = Object.values(HIST).reduce((a, b) => a + b, 0) + ytd;
+    const totalAll = Object.values(HIST).reduce((a, b) => a + b, 0) + projected;
 
     const deltaStr = deltaPct == null ? '—'
       : (deltaPct >= 0 ? '+' : '') + deltaPct + '%';
@@ -421,12 +494,6 @@
           <div class="profile-name">${PROFILE_NAME}</div>
           <div class="profile-sub">Citation forecast · as of ${todayStr}, ${CUR_YEAR}</div>
         </div>
-        <button class="scholar-btn" onclick="openScholar()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
-          </svg>
-          Scholar Profile
-        </button>
       </div>
 
       <div class="stats-row">
@@ -473,14 +540,14 @@
       <div class="progress-section">
         <div class="progress-meta">
           <span>Jan 1, ${CUR_YEAR}</span>
-          <span>Today · ${pct}% of year</span>
+          <span>${imported?todayStr:"Today"} · ${pct}% of year</span>
           <span>Dec 31, ${CUR_YEAR}</span>
         </div>
         <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
       </div>
 
       <p class="note">
-        Lifetime total (inc. projected): <strong style="color:#94a3b8">${fmt(totalAll)}</strong>
+        Projected career total <strong style="color:#94a3b8">${fmt(totalAll)}</strong>
         · Linear extrapolation: ${fmt(ytd)} ÷ ${(progress*100).toFixed(1)}% = ${fmt(projected)}
       </p>
 
@@ -494,27 +561,200 @@
             </div>`).join('')}
         </div>
         <p style="margin-top:12px; font-size:0.72rem; color:#64748b">
-          Changes apply immediately to the chart above. To save permanently, edit the <code>HIST</code> object at the top of the source file.
+          Edits apply to this view. The bookmark replaces these counts with your Scholar history.
         </p>
       </details>
     `;
   }
 
-  window.openScholar = function() {
-    window.open(
-      'https://scholar.google.com/citations?user=wlOytxsAAAAJ&hl=en&oi=ao',
-      'scholarProfile',
-      'width=1080,height=740,scrollbars=yes,resizable=yes,location=yes,toolbar=no'
-    );
+// The same bookmark works on the linear and 2027 predictors. It reads only
+// the displayed year and count labels and never makes a network request.
+function updateCitations() {
+  const page = 'https://buhrman.github.io/citation-predictor/';
+  const root = document.querySelector('#gsc_rsb_cit') || document;
+  const id = new URLSearchParams(location.search).get('user');
+  if (location.hostname !== 'scholar.google.com' ||
+      (id ? id !== 'wlOytxsAAAAJ' : document.getElementById('gsc_prf_in')?.textContent.trim() !== 'Harry Buhrman')) {
+    alert('Use this bookmark on Harry Buhrman’s Google Scholar profile.');
+    return;
+  }
+  const read = k => Array.from(root.querySelectorAll('.gsc_g_'+k), el => el.textContent.replace(/[,\s]/g,''));
+  const years = read('t'), counts = read('al');
+  if (years.length !== counts.length || !years.includes('2026') ||
+      years.some((y,i)=> +y!==1993+i || !/^\d+$/.test(counts[i]))) {
+    alert('Wait for the annual chart to load, then try again.');
+    return;
+  }
+  const d = Object.fromEntries(years.map((y,i)=>[y,+counts[i]]));
+  const show = () => { location.href = page+'#'+encodeURIComponent(JSON.stringify(d)); };
+  if (!window.opener || window.opener.closed) return show();
+  const origin = new URL(page).origin;
+  const timer = setTimeout(show,2000);
+  function confirmImport(e) {
+    if(e.origin===origin && e.source===window.opener && e.data==='hb:received') {
+      clearTimeout(timer);
+      removeEventListener('message',confirmImport);
+      window.close();
+    }
+  }
+  addEventListener('message',confirmImport);
+  window.opener.postMessage({type:'hb:counts',d},origin);
+}
+function connectScholar(apply) {
+  const byId=id=>document.getElementById(id);
+  const mark=byId('bookmark'), status=byId('status'), help=byId('import-help');
+  const profile=byId('scholar-tab').href, scholarOrigin=new URL(profile).origin;
+  const storageKey='hb27';
+  let popup=null, waiting=false, timer, lastCheck=0, lastLabel='', lastTone='';
+  function note(label,tone='') {
+    status.textContent=label;
+    status.dataset.tone=tone;
+  }
+  function showHelp(on) {
+    help.hidden=!on;
+    byId('help-toggle').setAttribute('aria-expanded',String(on));
+    byId('help-toggle').textContent=on?'Close help':'Setup & help';
+  }
+  function valid(d) {
+    if (!d || typeof d!=='object' || Array.isArray(d)) return false;
+    const years=Object.keys(d);
+    return years.length>=34 && years.length<=108 &&
+      years.every((y,i)=>+y===1993+i && Number.isSafeInteger(d[y]) && d[y]>=0 && d[y]<=1000000000);
+  }
+  function showReading(reading,isNew) {
+    if(!reading || !valid(reading.d) || !/^\d{4}-\d\d-\d\d$/.test(reading.stamp) ||
+       !Number.isFinite(Date.parse(reading.checked))) return false;
+    const result=apply({...reading.d},reading.stamp);
+    lastCheck=Date.parse(reading.checked);
+    waiting=false;
+    clearInterval(timer);
+    let persisted=true;
+    if(isNew) {
+      try {localStorage.setItem(storageKey,JSON.stringify(reading));}catch{persisted=false;}
+      showHelp(false);
+    }
+    const label=new Date(lastCheck).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+    lastLabel=(isNew?'Updated':'Last reading')+' · '+label+' · '+result+(persisted?'':' · This tab only');
+    lastTone=isNew?'good':'';
+    note(lastLabel,lastTone);
+    return true;
+  }
+  function receive(d) {
+    const now=new Date();
+    const stamp=new Date(+now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+    return showReading({d,stamp,checked:now.toISOString()},true);
+  }
+  function openProfile() {
+    const w=Math.min(960,screen.availWidth || 960),h=Math.min(700,screen.availHeight || 700);
+    const x=Math.round(window.screenX+(window.outerWidth-w)/2);
+    const y=Math.max(0,Math.round(window.screenY+(window.outerHeight-h)/2));
+    clearInterval(timer);
+    popup=window.open(profile,'scholarProfile','popup=yes,width='+w+',height='+h+',left='+x+',top='+y+',scrollbars=yes,resizable=yes,location=yes,toolbar=yes,menubar=yes');
+    if(!popup){
+      waiting=false;
+      note('The window was blocked. Use the tab link below.','warn');
+      showHelp(true);
+      return;
+    }
+    waiting=true;
+    note('In Scholar, choose Update citations from your bookmarks.');
+    popup.focus();
+    timer=setInterval(()=>{
+      if(!popup.closed)return;
+      clearInterval(timer);
+      if(waiting)note(lastLabel,lastTone);
+      waiting=false;
+    },700);
+  }
+  window.openScholar=openProfile;
+  byId('open-scholar').addEventListener('click',openProfile);
+  byId('help-toggle').onclick=()=>showHelp(help.hidden);
+  mark.href='javascript:('+encodeURIComponent(updateCitations.toString().replace(/\s*\n\s*/g,' '))+')()';
+  mark.onclick=e=>{
+    e.preventDefault();
+    showHelp(true);
+    note('Drag the green link to your bookmarks bar, then use the saved bookmark on Scholar.');
   };
+  byId('bookmark-code').value=mark.href;
+  byId('copy-code').onclick=async e=>{
+    const button=e.currentTarget;
+    try {await navigator.clipboard.writeText(mark.href);button.textContent='Address copied';}
+    catch {byId('bookmark-code').select();button.textContent='Copy the selected address';}
+  };
+  byId('paste').onpaste=e=>{
+    e.preventDefault();
+    const html=e.clipboardData.getData('text/html');
+    const read=k=>Array.from(html.matchAll(new RegExp('class="gsc_g_'+k+'"[^>]*>([0-9,]+)<','g')),m=>Number(m[1].replaceAll(',','')));
+    const years=read('t'),counts=read('al');
+    if(!html.includes('Harry Buhrman')||!years.includes(2026)||years.length!==counts.length||
+        !receive(Object.fromEntries(years.map((y,i)=>[y,counts[i]]))))
+      byId('feedback').textContent='Could not read the annual chart. Try the bookmark or enter the counts manually.';
+    else byId('feedback').textContent='';
+  };
+  window.addEventListener('message',e=>{
+    if(!popup || e.source!==popup || e.origin!==scholarOrigin || e.data?.type!=='hb:counts')return;
+    if(receive(e.data.d)) {
+      popup.postMessage('hb:received',scholarOrigin);
+      window.focus();
+    }else note('The chart was incomplete. Your previous reading is unchanged.','warn');
+  });
+  // An older bookmark navigates the Scholar window to the predictor with a
+  // fragment. Also handle browsers that isolate window.opener across sites.
+  window.addEventListener('storage',e=>{
+    if(e.key!==storageKey || !e.newValue)return;
+    try {
+      const current=JSON.parse(e.newValue);
+      if(Date.parse(current.checked)<=lastCheck || (!waiting && status.dataset.tone==='edited'))return;
+      const fromPopup=waiting;
+      if(showReading(current,false)&&fromPopup){
+        note(lastLabel.replace('Last reading','Updated'),'good');
+        if(popup&&!popup.closed&&popup.location.origin===location.origin)popup.close();
+        window.focus();
+      }
+    } catch {}
+  });
+  lastLabel=window.initialScholarLabel;
+  note(lastLabel);
+  try { showReading(JSON.parse(localStorage.getItem(storageKey)),false); } catch {}
+  function readHash(){
+    if(!/^#(?:%7b|\{)/i.test(location.hash))return;
+    try {
+      const d=JSON.parse(decodeURIComponent(location.hash.slice(1)));
+      history.replaceState(null,'',location.pathname+location.search);
+      if(receive(d))return;
+    } catch {}
+    note('Import failed. Your previous reading is unchanged.','warn');
+  }
+  readHash();
+  window.addEventListener('hashchange',readHash);
+}
 
+  window.initialScholarLabel='Ready to import your Scholar chart';
+  connectScholar((counts,asOf)=>{
+    for (const [year,count] of Object.entries(counts)) {
+      if (+year < CUR_YEAR) HIST[year]=count;
+    }
+    const input=document.getElementById('ytd');
+    input.value=counts[CUR_YEAR]??'';
+    input.placeholder='No reading';
+    imported=counts[CUR_YEAR]!=null;
+    TODAY=imported && asOf.startsWith(String(CUR_YEAR)) ? new Date(asOf+'T23:59:59') : new Date();
+    render();
+    return imported ? fmt(counts[CUR_YEAR])+' citations in '+CUR_YEAR : 'No '+CUR_YEAR+' bar yet';
+  });
+
+  function manualEdit(){
+    document.getElementById('status').dataset.tone='edited';
+    document.getElementById('status').textContent='Manual edit · use the Scholar bookmark to import again';
+  }
   window.updateHist = function(yr, val) {
     const v = parseInt(val);
     if (!isNaN(v) && v >= 0) HIST[yr] = v;
+    manualEdit();
     render();
   };
 
-  document.getElementById('ytd').addEventListener('input', render);
+  document.getElementById('ytd').addEventListener('input', ()=>{imported=false; TODAY=new Date();manualEdit();render()});
   render();
 </script>
 </body>
