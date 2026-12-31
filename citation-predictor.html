@@ -345,6 +345,9 @@
 #scholar-next,#drag-tip{font-size:13px}
 }
 
+#open-tab{padding:0;border:0;border-radius:0;background:transparent;color:#93c5fd;text-decoration:underline;text-underline-offset:3px;font:inherit;font-weight:600;cursor:pointer}
+#open-tab:hover{color:#dbeafe}
+
 #scholar-tools{margin-bottom:16px}
 .page-subtitle a{color:#93c5fd}
 @media(max-width:600px){.card{padding:16px}.input-field{width:100%}.profile-icon{display:none}.stat-val{font-size:1.2rem}.stats-row{grid-template-columns:repeat(2,1fr)}.yr-lbl:not(.now):not(:nth-child(5n+1)){visibility:hidden}.bars-grid{gap:2px}.legend{flex-wrap:wrap}}
@@ -361,7 +364,7 @@
       Open my citations
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L10 14m0-9H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
     </button>
-    <div id="scholar-next">In the Scholar window, click <b>Update citations</b> in your browser’s bookmarks.</div>
+    <div id="scholar-next">In Scholar, choose <b>Bookmarks → Favorites → Update citations</b>.<br><button type="button" id="open-tab">Open in a tab</button> to use the Favorites bar instead.</div>
   </div>
   <div class="scholar-install">
     <a id="bookmark" draggable="true" aria-describedby="drag-tip">
@@ -375,7 +378,7 @@
   </div>
   <div id="import-help" hidden>
     <p>In Safari, choose <b>View → Show Favorites Bar</b> if the bar is hidden. Drag the green link above to it once. If you already have the older bookmark, replace it to send the numbers back to this window.</p>
-    <p>Choose <b>Open my citations</b>. When the chart loads, use the saved bookmark from the bar or the <b>Bookmarks</b> menu while Scholar is active. If the window is blocked, <a id="scholar-tab" href="https://scholar.google.com/citations?user=wlOytxsAAAAJ&amp;hl=en" target="_blank" rel="noopener">open Scholar in a tab</a>.</p>
+    <p>Choose <b>Open my citations</b> for a small window. In Safari, use the <b>Bookmarks</b> menu at the top of your screen. If you prefer a tab or the window is blocked, <a id="scholar-tab" href="https://scholar.google.com/citations?user=wlOytxsAAAAJ&amp;hl=en" target="_blank" rel="noopener">open Scholar in a tab</a>.</p>
     <p>Only the annual counts are imported. They stay in this browser. You can also enter the count by hand.</p>
     <details>
       <summary>Can’t drag the bookmark?</summary>
@@ -405,17 +408,9 @@
 </div>
 
 <script>
-  // ─── Historical data (eyeballed from your Scholar histogram) ──────────────
-  // Edit any value below if my reading is off.
-  const HIST = {
-    1993:   25, 1994:   30, 1995:   20, 1996:   35, 1997:   25,
-    1998:  115, 1999:  115, 2000:  150, 2001:  200, 2002:  135,
-    2003:  305, 2004:  290, 2005:  305, 2006:  340, 2007:  370,
-    2008:  325, 2009:  375, 2010:  315, 2011:  405, 2012:  465,
-    2013:  490, 2014:  565, 2015:  520, 2016:  605, 2017:  500,
-    2018:  645, 2019:  725, 2020:  825, 2021:  725, 2022:  880,
-    2023:  940, 2024: 1245, 2025: 1505,
-  };
+  // Snapshot of the annual bars on 31 December 2026.
+  const snapshot = Object.fromEntries([46, 44, 34, 56, 37, 123, 131, 176, 220, 190, 291, 268, 294, 336, 374, 344, 366, 314, 386, 400, 433, 512, 438, 519, 373, 531, 609, 693, 634, 730, 776, 1065, 1453, 2009].map((n,i)=>[1993+i,n]));
+  const HIST = Object.fromEntries(Object.entries(snapshot).filter(([year])=>Number(year)<new Date().getFullYear()));
 
   const PROFILE_NAME = 'Harry Buhrman';
 
@@ -644,12 +639,12 @@ function connectScholar(apply) {
     const stamp=new Date(+now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
     return showReading({d,stamp,checked:now.toISOString()},true);
   }
-  function openProfile() {
-    const w=Math.min(960,screen.availWidth || 960),h=Math.min(700,screen.availHeight || 700);
+  function openProfile(inTab=false) {
+    const w=Math.min(1080,screen.availWidth || 1080),h=Math.min(740,screen.availHeight || 740);
     const x=Math.round(window.screenX+(window.outerWidth-w)/2);
     const y=Math.max(0,Math.round(window.screenY+(window.outerHeight-h)/2));
     clearInterval(timer);
-    popup=window.open(profile,'scholarProfile','popup=yes,width='+w+',height='+h+',left='+x+',top='+y+',scrollbars=yes,resizable=yes,location=yes,toolbar=yes,menubar=yes');
+    popup=inTab ? window.open(profile,'scholarTab') : window.open(profile,'scholarProfile','popup=yes,width='+w+',height='+h+',left='+x+',top='+y+',scrollbars=yes,resizable=yes,location=yes,toolbar=yes,menubar=yes');
     if(!popup){
       waiting=false;
       note('The window was blocked. Use the tab link below.','warn');
@@ -657,7 +652,7 @@ function connectScholar(apply) {
       return;
     }
     waiting=true;
-    note('In Scholar, choose Update citations from your bookmarks.');
+    note('Waiting for the bookmark in Scholar…');
     popup.focus();
     timer=setInterval(()=>{
       if(!popup.closed)return;
@@ -666,8 +661,13 @@ function connectScholar(apply) {
       waiting=false;
     },700);
   }
-  window.openScholar=openProfile;
-  byId('open-scholar').addEventListener('click',openProfile);
+  byId('open-scholar').addEventListener('click',()=>openProfile());
+  byId('open-tab').addEventListener('click',()=>openProfile(true));
+  byId('scholar-tab').onclick=e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    openProfile(true);
+  };
   byId('help-toggle').onclick=()=>showHelp(help.hidden);
   mark.href='javascript:('+encodeURIComponent(updateCitations.toString().replace(/\s*\n\s*/g,' '))+')()';
   mark.onclick=e=>{
@@ -729,7 +729,12 @@ function connectScholar(apply) {
   window.addEventListener('hashchange',readHash);
 }
 
-  window.initialScholarLabel='Ready to import your Scholar chart';
+  window.initialScholarLabel='Saved reading · 31 Dec 2026 · 2,009 citations in 2026';
+  if(CUR_YEAR===2026){
+    document.getElementById('ytd').value=snapshot[2026];
+    imported=true;
+    TODAY = new Date('2026-12-31T23:59:59');
+  }
   connectScholar((counts,asOf)=>{
     for (const [year,count] of Object.entries(counts)) {
       if (+year < CUR_YEAR) HIST[year]=count;
