@@ -317,12 +317,16 @@
 #scholar-tools b{color:#f1f5f9;font-weight:600}
 .scholar-main,.scholar-install{display:grid;grid-template-columns:198px 1fr;align-items:center;gap:21px;padding:18px 22px 10px}
 .scholar-install{padding-top:5px;padding-bottom:18px}
-#drag-tip{font-size:13px;color:#b1c2d8}
+#scholar-install[hidden]{display:none}
+#scholar-tools:has(#scholar-install[hidden]) .scholar-main{padding-bottom:18px}
+#drag-tip,#scholar-next span{font-size:13px;color:#b1c2d8}
+#scholar-next span{display:block;margin-top:3px}
+#scholar-next>b{color:#79ebca;white-space:nowrap}
 #open-scholar,#bookmark{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 12px;border:1px solid #60a5fa;border-radius:9px;font-family:inherit;font-size:15px;line-height:1.3;font-weight:650;color:white;background:#2563d6;text-decoration:none;cursor:pointer}
 #open-scholar:hover{background:#1d54b9}
 #scholar-tools svg:not(.grip){width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #bookmark{font-size:14px;cursor:grab;background:#11383b;border:1px dashed #459e90;color:#79ebca;min-height:40px;-webkit-user-drag:element;touch-action:manipulation}
-#bookmark svg{pointer-events:none}
+#bookmark svg,#open-scholar svg{pointer-events:none}
 #bookmark:hover{background:#134a47;border-color:#5eead4}
 #bookmark:active{cursor:grabbing}
 #bookmark .grip{width:11px;height:18px;color:#55bba9}
@@ -345,8 +349,6 @@
 #scholar-next,#drag-tip{font-size:13px}
 }
 
-#open-tab{padding:0;border:0;border-radius:0;background:transparent;color:#93c5fd;text-decoration:underline;text-underline-offset:3px;font:inherit;font-weight:600;cursor:pointer}
-#open-tab:hover{color:#dbeafe}
 
 #scholar-tools{margin-bottom:16px}
 .page-subtitle a{color:#93c5fd}
@@ -360,25 +362,28 @@
   <div class="page-subtitle">Linear year-end projection · <a href="./">2027 forecast ↗</a></div>
 <div id="scholar-tools" aria-label="Update from Google Scholar" role="region">
   <div class="scholar-main">
-    <button id="open-scholar" type="button" aria-describedby="scholar-next">
+    <a id="open-scholar" href="https://scholar.google.com/citations?user=wlOytxsAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-describedby="scholar-next">
       Open my citations
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L10 14m0-9H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
-    </button>
-    <div id="scholar-next">In Scholar, choose <b>Bookmarks → Favorites → Update citations</b>.<br><button type="button" id="open-tab">Open in a tab</button> to use the Favorites bar instead.</div>
+    </a>
+    <div id="scholar-next">On Scholar, click <b>Update citations</b> in the Favorites bar at the top.
+      <span>For a separate window, right-click the blue link and choose <b>Open Link in New Window</b>.</span>
+    </div>
   </div>
-  <div class="scholar-install">
+  <div id="scholar-install" class="scholar-install">
     <a id="bookmark" draggable="true" aria-describedby="drag-tip">
       <svg class="grip" viewBox="0 0 12 20" fill="currentColor" aria-hidden="true"><circle cx="3" cy="4" r="1.5"/><circle cx="9" cy="4" r="1.5"/><circle cx="3" cy="10" r="1.5"/><circle cx="9" cy="10" r="1.5"/><circle cx="3" cy="16" r="1.5"/><circle cx="9" cy="16" r="1.5"/></svg>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V5c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2v16l-7-5z"/></svg>Update citations</a>
-    <div id="drag-tip"><b>First time?</b> Drag this link to your bookmarks bar. In Safari, use the Favorites bar.</div>
+    <div id="drag-tip"><b>First time on this computer?</b> Drag the green link to the Favorites bar once.</div>
   </div>
   <div class="scholar-meta">
     <span id="status" role="status" aria-live="polite"></span>
-    <button id="help-toggle" type="button" aria-expanded="false" aria-controls="import-help">Setup &amp; help</button>
+    <button id="help-toggle" type="button" aria-expanded="false" aria-controls="import-help">Bookmark setup &amp; help</button>
   </div>
   <div id="import-help" hidden>
-    <p>In Safari, choose <b>View → Show Favorites Bar</b> if the bar is hidden. Drag the green link above to it once. If you already have the older bookmark, replace it to send the numbers back to this window.</p>
-    <p>Choose <b>Open my citations</b> for a small window. In Safari, use the <b>Bookmarks</b> menu at the top of your screen. If you prefer a tab or the window is blocked, <a id="scholar-tab" href="https://scholar.google.com/citations?user=wlOytxsAAAAJ&amp;hl=en" target="_blank" rel="noopener">open Scholar in a tab</a>.</p>
+    <p>In Safari, choose <b>View → Show Favorites Bar</b> if the bar is hidden. Drag the green link above to that bar once. In other browsers, use the bookmarks bar.</p>
+    <p>Click <b>Open my citations</b>. When the annual chart appears, click <b>Update citations</b> in the bar above it. Keep Scholar active while you click.</p>
+    <p>To open a separate Safari window, Control-click <b>Open my citations</b> and choose <b>Open Link in New Window</b>. After you use the bookmark, you can close that window and return here.</p>
     <p>Only the annual counts are imported. They stay in this browser. You can also enter the count by hand.</p>
     <details>
       <summary>Can’t drag the bookmark?</summary>
@@ -598,7 +603,8 @@ function updateCitations() {
 function connectScholar(apply) {
   const byId=id=>document.getElementById(id);
   const mark=byId('bookmark'), status=byId('status'), help=byId('import-help');
-  const profile=byId('scholar-tab').href, scholarOrigin=new URL(profile).origin;
+  const launch=byId('open-scholar'), profile=launch.href, scholarOrigin=new URL(profile).origin;
+  const install=byId('scholar-install');
   const storageKey='hb27';
   let popup=null, waiting=false, timer, lastCheck=0, lastLabel='', lastTone='';
   function note(label,tone='') {
@@ -607,8 +613,9 @@ function connectScholar(apply) {
   }
   function showHelp(on) {
     help.hidden=!on;
+    install.hidden=!!lastCheck&&!on;
     byId('help-toggle').setAttribute('aria-expanded',String(on));
-    byId('help-toggle').textContent=on?'Close help':'Setup & help';
+    byId('help-toggle').textContent=on?'Close help':'Bookmark setup & help';
   }
   function valid(d) {
     if (!d || typeof d!=='object' || Array.isArray(d)) return false;
@@ -621,6 +628,7 @@ function connectScholar(apply) {
        !Number.isFinite(Date.parse(reading.checked))) return false;
     const result=apply({...reading.d},reading.stamp);
     lastCheck=Date.parse(reading.checked);
+    install.hidden=help.hidden;
     waiting=false;
     clearInterval(timer);
     let persisted=true;
@@ -639,20 +647,17 @@ function connectScholar(apply) {
     const stamp=new Date(+now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
     return showReading({d,stamp,checked:now.toISOString()},true);
   }
-  function openProfile(inTab=false) {
-    const w=Math.min(1080,screen.availWidth || 1080),h=Math.min(740,screen.availHeight || 740);
-    const x=Math.round(window.screenX+(window.outerWidth-w)/2);
-    const y=Math.max(0,Math.round(window.screenY+(window.outerHeight-h)/2));
+  // Keep the full browser toolbar. Safari hides Favorites in sized popups.
+  // The actual link also supports Safari's native Open Link in New Window.
+  launch.addEventListener('click',e=>{
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    const profileWindow=window.open(profile,'scholarTab');
+    if(!profileWindow)return; // Let the browser follow the link normally.
+    e.preventDefault();
     clearInterval(timer);
-    popup=inTab ? window.open(profile,'scholarTab') : window.open(profile,'scholarProfile','popup=yes,width='+w+',height='+h+',left='+x+',top='+y+',scrollbars=yes,resizable=yes,location=yes,toolbar=yes,menubar=yes');
-    if(!popup){
-      waiting=false;
-      note('The window was blocked. Use the tab link below.','warn');
-      showHelp(true);
-      return;
-    }
+    popup=profileWindow;
     waiting=true;
-    note('Waiting for the bookmark in Scholar…');
+    note('Waiting for Update citations in the Favorites bar above Scholar…');
     popup.focus();
     timer=setInterval(()=>{
       if(!popup.closed)return;
@@ -660,14 +665,7 @@ function connectScholar(apply) {
       if(waiting)note(lastLabel,lastTone);
       waiting=false;
     },700);
-  }
-  byId('open-scholar').addEventListener('click',()=>openProfile());
-  byId('open-tab').addEventListener('click',()=>openProfile(true));
-  byId('scholar-tab').onclick=e=>{
-    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-    e.preventDefault();
-    openProfile(true);
-  };
+  });
   byId('help-toggle').onclick=()=>showHelp(help.hidden);
   mark.href='javascript:('+encodeURIComponent(updateCitations.toString().replace(/\s*\n\s*/g,' '))+')()';
   mark.onclick=e=>{
@@ -706,11 +704,13 @@ function connectScholar(apply) {
       const current=JSON.parse(e.newValue);
       if(Date.parse(current.checked)<=lastCheck || (!waiting && status.dataset.tone==='edited'))return;
       const fromPopup=waiting;
-      if(showReading(current,false)&&fromPopup){
-        note(lastLabel.replace('Last reading','Updated'),'good');
-        if(popup&&!popup.closed&&popup.location.origin===location.origin)popup.close();
-        window.focus();
-      }
+      if(!showReading(current,false))return;
+      lastLabel=lastLabel.replace('Last reading','Updated');
+      lastTone='good';
+      note(lastLabel,lastTone);
+      if(!fromPopup)return;
+      if(popup&&!popup.closed&&popup.location.origin===location.origin)popup.close();
+      window.focus();
     } catch {}
   });
   lastLabel=window.initialScholarLabel;
