@@ -359,30 +359,36 @@
 
 <div class="container">
   <div class="page-title">📚 Scholar Citation Predictor</div>
-  <div class="page-subtitle">Linear year-end projection · <a href="./">2027 forecast ↗</a></div>
+  <div class="page-subtitle">Linear year-end projection · <a href="./">Annual forecast ↗</a></div>
 <div id="scholar-tools" aria-label="Update from Google Scholar" role="region">
   <div class="scholar-main">
     <a id="open-scholar" href="https://scholar.google.com/citations?user=wlOytxsAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-describedby="scholar-next">
       Open my citations
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L10 14m0-9H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
     </a>
-    <div id="scholar-next">On Scholar, click <b>Update citations</b> in the Favorites bar at the top.
-      <span>For a separate window, right-click the blue link and choose <b>Open Link in New Window</b>.</span>
+    <div id="scholar-next">On Scholar, click <b>Update citations</b> below your name.
+      <span>No button yet? Use the <b>Update citations</b> bookmark in your Favorites bar or open setup below.</span>
     </div>
   </div>
   <div id="scholar-install" class="scholar-install">
     <a id="bookmark" draggable="true" aria-describedby="drag-tip">
       <svg class="grip" viewBox="0 0 12 20" fill="currentColor" aria-hidden="true"><circle cx="3" cy="4" r="1.5"/><circle cx="9" cy="4" r="1.5"/><circle cx="3" cy="10" r="1.5"/><circle cx="9" cy="10" r="1.5"/><circle cx="3" cy="16" r="1.5"/><circle cx="9" cy="16" r="1.5"/></svg>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V5c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2v16l-7-5z"/></svg>Update citations</a>
-    <div id="drag-tip"><b>First time on this computer?</b> Drag the green link to the Favorites bar once.</div>
+    <div id="drag-tip"><b>Bookmark option</b> · Drag this link to your Favorites bar once, then click it on Scholar.</div>
   </div>
   <div class="scholar-meta">
     <span id="status" role="status" aria-live="polite"></span>
-    <button id="help-toggle" type="button" aria-expanded="false" aria-controls="import-help">Bookmark setup &amp; help</button>
+    <button id="help-toggle" type="button" aria-expanded="false" aria-controls="import-help">Button setup &amp; help</button>
   </div>
   <div id="import-help" hidden>
-    <p>In Safari, choose <b>View → Show Favorites Bar</b> if the bar is hidden. Drag the green link above to that bar once. In other browsers, use the bookmarks bar.</p>
-    <p>Click <b>Open my citations</b>. When the annual chart appears, click <b>Update citations</b> in the bar above it. Keep Scholar active while you click.</p>
+    <p><b>Add the button to your Scholar profile in Safari</b></p>
+    <ol>
+      <li>Install <a href="https://apps.apple.com/app/id1463298887" target="_blank" rel="noopener noreferrer">Userscripts from Apple’s App Store</a>. Enable it in Safari → Settings → Extensions.</li>
+      <li><a href="./update-citations.user.js" download="update-citations.user.js">Download the button script</a> and move it into the scripts folder shown by the Userscripts app.</li>
+      <li>Open your Scholar profile. Allow Userscripts on <b>scholar.google.com</b> only, then reload. Click <b>Update citations</b> below your profile details.</li>
+    </ol>
+    <p>Set this up once on each computer. The button appears only in browsers where you install it. Only the annual counts are transferred when you click.</p>
+    <p><b>Use a bookmark instead</b> · In Safari, choose <b>View → Show Favorites Bar</b> if the bar is hidden. Drag the green link above to it once. In other browsers, use the bookmarks bar.</p>
     <p>To open a separate Safari window, Control-click <b>Open my citations</b> and choose <b>Open Link in New Window</b>. After you use the bookmark, you can close that window and return here.</p>
     <p>Only the annual counts are imported. They stay in this browser. You can also enter the count by hand.</p>
     <details>
@@ -404,9 +410,9 @@
   <div class="card input-card">
     <div class="input-label">
       <div class="input-label-title">Citations so far in <span id="year-lbl-1">2026</span></div>
-      <div class="input-label-sub">Use the bookmark above or type a count here</div>
+      <div class="input-label-sub">Update from Scholar or enter a count here</div>
     </div>
-    <input id="ytd" class="input-field" type="number" min="0" step="1" value="0" inputmode="numeric">
+    <input id="ytd" class="input-field" type="number" min="0" step="1" placeholder="No reading" inputmode="numeric">
   </div>
 
   <div id="app" class="card"></div>
@@ -436,11 +442,12 @@
   // ─── Render ───────────────────────────────────────────────────────────────
   function render() {
     const ytd = parseInt(document.getElementById('ytd').value) || 0;
+    const hasReading = document.getElementById('ytd').value !== '';
     const progress  = yearProgress();
     const pct       = Math.round(progress * 100);
     const projected = ytd > 0 ? Math.round(ytd / progress) : 0;
     const prevYear  = HIST[CUR_YEAR - 1] ?? null;
-    const deltaPct  = prevYear ? Math.round(((projected - prevYear) / prevYear) * 100) : null;
+    const deltaPct  = hasReading && prevYear ? Math.round(((projected - prevYear) / prevYear) * 100) : null;
 
     const byYear = { ...HIST, [CUR_YEAR]: ytd };
     const years  = Object.keys(byYear).map(Number).sort((a, b) => a - b);
@@ -498,11 +505,11 @@
 
       <div class="stats-row">
         <div class="stat">
-          <div class="stat-val">${fmt(ytd)}</div>
+          <div class="stat-val">${hasReading?fmt(ytd):"—"}</div>
           <div class="stat-label">so far in<br>${CUR_YEAR}</div>
         </div>
         <div class="stat green">
-          <div class="stat-val">${fmt(projected)}</div>
+          <div class="stat-val">${hasReading?fmt(projected):"—"}</div>
           <div class="stat-label">projected<br>full ${CUR_YEAR}</div>
         </div>
         <div class="stat">
@@ -546,7 +553,7 @@
         <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
       </div>
 
-      <p class="note">
+      <p class="note" ${hasReading?"":"hidden"}>
         Projected career total <strong style="color:#94a3b8">${fmt(totalAll)}</strong>
         · Linear extrapolation: ${fmt(ytd)} ÷ ${(progress*100).toFixed(1)}% = ${fmt(projected)}
       </p>
@@ -561,13 +568,13 @@
             </div>`).join('')}
         </div>
         <p style="margin-top:12px; font-size:0.72rem; color:#64748b">
-          Edits apply to this view. The bookmark replaces these counts with your Scholar history.
+          Edits apply to this view. Updating from Scholar replaces these counts with your citation history.
         </p>
       </details>
     `;
   }
 
-// The same bookmark works on the linear and 2027 predictors. It reads only
+// The same bookmark works on the linear and annual predictors. It reads only
 // the displayed year and count labels and never makes a network request.
 function updateCitations() {
   const page = 'https://buhrman.github.io/citation-predictor/';
@@ -615,12 +622,12 @@ function connectScholar(apply) {
     help.hidden=!on;
     install.hidden=!!lastCheck&&!on;
     byId('help-toggle').setAttribute('aria-expanded',String(on));
-    byId('help-toggle').textContent=on?'Close help':'Bookmark setup & help';
+    byId('help-toggle').textContent=on?'Close help':'Button setup & help';
   }
   function valid(d) {
     if (!d || typeof d!=='object' || Array.isArray(d)) return false;
     const years=Object.keys(d);
-    return years.length>=34 && years.length<=108 &&
+    return years.length>=34 && +years[years.length-1]<=new Date().getFullYear()+1 &&
       years.every((y,i)=>+y===1993+i && Number.isSafeInteger(d[y]) && d[y]>=0 && d[y]<=1000000000);
   }
   function showReading(reading,isNew) {
@@ -657,7 +664,7 @@ function connectScholar(apply) {
     clearInterval(timer);
     popup=profileWindow;
     waiting=true;
-    note('Waiting for Update citations in the Favorites bar above Scholar…');
+    note('Waiting for Update citations on Scholar…');
     popup.focus();
     timer=setInterval(()=>{
       if(!popup.closed)return;
@@ -750,7 +757,7 @@ function connectScholar(apply) {
 
   function manualEdit(){
     document.getElementById('status').dataset.tone='edited';
-    document.getElementById('status').textContent='Manual edit · use the Scholar bookmark to import again';
+    document.getElementById('status').textContent='Manual edit · use Update citations to import again';
   }
   window.updateHist = function(yr, val) {
     const v = parseInt(val);
@@ -761,6 +768,12 @@ function connectScholar(apply) {
 
   document.getElementById('ytd').addEventListener('input', ()=>{imported=false; TODAY=new Date();manualEdit();render()});
   render();
+  function checkYear() {
+    if(new Date().getFullYear()!==CUR_YEAR) location.reload();
+  }
+  window.addEventListener('focus',checkYear);
+  document.addEventListener('visibilitychange',checkYear);
+  setInterval(checkYear,60000);
 </script>
 </body>
 </html>

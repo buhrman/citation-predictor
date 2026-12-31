@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>2027 · Harry Buhrman | Citations</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Citation forecast · Harry Buhrman | Citations</title>
 <style>
 *{box-sizing:border-box}body{background:#f4f3ed;color:#153a37;font:16px/1.5 system-ui;margin:0}main{max-width:950px;padding:4vw 5%;margin:auto}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{border-bottom:1px solid #bccac2;padding-bottom:16px}a{color:inherit}h1,h2{font:normal clamp(32px,5vw,54px) Georgia;margin:24px 0 12px;letter-spacing:-.04em}h2{font-size:27px;margin:0}section{background:white;border-radius:18px;padding:24px;margin:16px 0}article{background:#103f3b;color:white;padding:26px;border-radius:18px}strong{font:normal 68px Georgia;color:#bceac2;display:block}small,label,summary,button{font:600 13px system-ui}input,button{border:1px solid #b8cbc2;background:white;color:inherit;padding:10px;border-radius:8px;font-size:16px;max-width:100%}input{display:block;width:155px;margin-top:7px}button,summary{cursor:pointer}button{background:#17665a;color:white;font-size:14px}#chart{display:flex;align-items:end;height:200px;gap:1%;border-bottom:1px solid #acbfb7;margin:15px 0 37px;background:repeating-linear-gradient(to top,#edf2ef 0 1px,transparent 1px 25%)}.bar{flex:1;background:#83afa5;position:relative;border-radius:4px 4px 0 0}.bar span{position:absolute;bottom:-25px;left:50%;transform:translateX(-50%);font-size:12px}.bar:hover,.bar:focus{outline:2px solid #143d39}p{font-size:14px}#status{color:#85501a}#history{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:10px;margin-top:15px}#history input{width:100%}progress{width:100%;accent-color:#147568}#metrics{line-height:2}details{margin-top:16px}
 
@@ -53,30 +53,36 @@ section.row input{width:100%;min-width:0;height:44px}
 @media(max-width:720px){section.row{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}section,article{padding:16px}section.row label{min-width:0}section.row input{padding:7px}article{gap:10px}.bar span{font-size:10px}#chart{margin-left:38px}}
 @media(max-width:380px){section.row{grid-template-columns:1fr}}
 </style>
-<main><header><div><b>Harry Buhrman</b><h1>Citation forecast · 2027</h1></div><a href="./citation-predictor.html">Original predictor ↗</a></header>
+<main><header><div><b>Harry Buhrman</b><h1 id="forecast-title">Citation forecast</h1></div><a href="./citation-predictor.html">Original predictor ↗</a></header>
 <div id="scholar-tools" aria-label="Update from Google Scholar" role="region">
   <div class="scholar-main">
     <a id="open-scholar" href="https://scholar.google.com/citations?user=wlOytxsAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-describedby="scholar-next">
       Open my citations
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L10 14m0-9H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
     </a>
-    <div id="scholar-next">On Scholar, click <b>Update citations</b> in the Favorites bar at the top.
-      <span>For a separate window, right-click the blue link and choose <b>Open Link in New Window</b>.</span>
+    <div id="scholar-next">On Scholar, click <b>Update citations</b> below your name.
+      <span>No button yet? Use the <b>Update citations</b> bookmark in your Favorites bar or open setup below.</span>
     </div>
   </div>
   <div id="scholar-install" class="scholar-install">
     <a id="bookmark" draggable="true" aria-describedby="drag-tip">
       <svg class="grip" viewBox="0 0 12 20" fill="currentColor" aria-hidden="true"><circle cx="3" cy="4" r="1.5"/><circle cx="9" cy="4" r="1.5"/><circle cx="3" cy="10" r="1.5"/><circle cx="9" cy="10" r="1.5"/><circle cx="3" cy="16" r="1.5"/><circle cx="9" cy="16" r="1.5"/></svg>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V5c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2v16l-7-5z"/></svg>Update citations</a>
-    <div id="drag-tip"><b>First time on this computer?</b> Drag the green link to the Favorites bar once.</div>
+    <div id="drag-tip"><b>Bookmark option</b> · Drag this link to your Favorites bar once, then click it on Scholar.</div>
   </div>
   <div class="scholar-meta">
     <span id="status" role="status" aria-live="polite"></span>
-    <button id="help-toggle" type="button" aria-expanded="false" aria-controls="import-help">Bookmark setup &amp; help</button>
+    <button id="help-toggle" type="button" aria-expanded="false" aria-controls="import-help">Button setup &amp; help</button>
   </div>
   <div id="import-help" hidden>
-    <p>In Safari, choose <b>View → Show Favorites Bar</b> if the bar is hidden. Drag the green link above to that bar once. In other browsers, use the bookmarks bar.</p>
-    <p>Click <b>Open my citations</b>. When the annual chart appears, click <b>Update citations</b> in the bar above it. Keep Scholar active while you click.</p>
+    <p><b>Add the button to your Scholar profile in Safari</b></p>
+    <ol>
+      <li>Install <a href="https://apps.apple.com/app/id1463298887" target="_blank" rel="noopener noreferrer">Userscripts from Apple’s App Store</a>. Enable it in Safari → Settings → Extensions.</li>
+      <li><a href="./update-citations.user.js" download="update-citations.user.js">Download the button script</a> and move it into the scripts folder shown by the Userscripts app.</li>
+      <li>Open your Scholar profile. Allow Userscripts on <b>scholar.google.com</b> only, then reload. Click <b>Update citations</b> below your profile details.</li>
+    </ol>
+    <p>Set this up once on each computer. The button appears only in browsers where you install it. Only the annual counts are transferred when you click.</p>
+    <p><b>Use a bookmark instead</b> · In Safari, choose <b>View → Show Favorites Bar</b> if the bar is hidden. Drag the green link above to it once. In other browsers, use the bookmarks bar.</p>
     <p>To open a separate Safari window, Control-click <b>Open my citations</b> and choose <b>Open Link in New Window</b>. After you use the bookmark, you can close that window and return here.</p>
     <p>Only the annual counts are imported. They stay in this browser. You can also enter the count by hand.</p>
     <details>
@@ -93,31 +99,33 @@ section.row input{width:100%;min-width:0;height:44px}
     </details>
   </div>
 </div>
-<section class=row><label>2026 citations<input type=number min=0 id=prev></label><label>2027 citations so far<input type=number min=0 id=count placeholder="No reading"></label><label>Through<input type=date id=day min=2027-01-01 max=2027-12-31></label><label>Annual goal<input id=goal type=number min=1 value=2200></label></section>
-<article class=row aria-live=polite><div><small id=mode></small><strong id=result></strong><div id=change></div></div><div id=metrics></div></article>
-<section><h2>Year over year</h2><div class="compare" id="comparisons"></div>
-<nav><small>Jan 1</small><small id="percent"></small><small>Dec 31</small></nav><progress id="elapsed" max="365"></progress><p id="formula"></p></section>
-<section><nav><h2>Annual citations</h2><button id=range>Recent years</button></nav><div id=chart></div><small id=hint></small><p><span style="color:#60a5fa">■</span> Historical &nbsp; <span style="color:#10b981">■</span> 2027 actual &nbsp; <span style="color:#f59e0b">■</span> Projected addition</p>
-<b id=pace></b><progress id=meter></progress>
-<details><summary>How the forecast works</summary><p>Before the first reading, the estimate holds 2026’s pace constant. During 2027, the forecast averages your observed daily rate with 60 days at last year's pace, then applies that rate to the remaining days. The 60-day weight is a heuristic. Linear pace uses only this year's count divided by elapsed days × 365. Both count the selected day as complete. Scholar may index citations late.</p></details>
-<details><summary>Edit earlier years</summary><div id=history></div></details>
-<p>Scholar readings and your goal are saved in this browser when available. Manual count edits apply to this view.</p></section></main>
+<section class="row">
+  <label><span id="prev-label"></span><input type="number" min="0" id="prev" placeholder="No reading"></label>
+  <label><span id="count-label"></span><input type="number" min="0" id="count" placeholder="No reading"></label>
+  <label>Through<input type="date" id="day"></label>
+  <label>Annual goal<input type="number" min="1" id="goal" value="2200"></label>
+</section>
+<article class="row" aria-live="polite">
+  <div><small id="mode"></small><strong id="result"></strong><div id="change"></div></div>
+  <div id="metrics"></div>
+</article>
+<section>
+  <h2>Year over year</h2><div class="compare" id="comparisons"></div>
+  <nav><small>Jan 1</small><small id="percent"></small><small>Dec 31</small></nav>
+  <progress id="elapsed" aria-label="Fraction of the year"></progress><p id="formula"></p>
+</section>
+<section>
+  <nav><h2>Annual citations</h2><button id="range">Recent years</button></nav>
+  <div id="chart"></div><small id="hint"></small>
+  <p><span style="color:#3b82f6">■</span> Historical &nbsp; <span style="color:#10b981">■</span> <span id="actual-label"></span> actual &nbsp; <span style="color:#f59e0b">■</span> Projected addition</p>
+  <b id="pace"></b><progress id="meter" aria-label="Citations toward annual goal"></progress>
+  <details><summary>How the forecast works</summary><p id="explanation"></p></details>
+  <details><summary>Edit earlier years</summary><div id="history"></div></details>
+  <p>The forecast switches years every January. This browser saves Scholar readings and your goal. Manual count edits apply to this view.</p>
+</section></main>
 <script>
-const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString('en-US')
-function localDay(){const d=new Date();return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
-let date=localDay()
-let data=Object.fromEntries([46,44,34,56,37,123,131,176,220,190,291,268,294,336,374,344,366,314,386,400,433,512,438,519,373,531,609,693,634,730,776,1065,1453,2009].map((n,i)=>[1993+i,n])),all=true
-let stamp='2026-12-31'
-window.initialScholarLabel='Saved reading · 31 Dec 2026 · 2,009 citations in 2026'
-function populate(){
-$('prev').value=data[2026]
-$('count').value=data[2027]??''
-$('day').value=(data[2027]!=null?stamp:date).slice(0,4)==='2027'?(data[2027]!=null?stamp:date):date<'2027'?'2027-01-01':'2027-12-31'
-$('history').innerHTML=Object.keys(data).filter(y=>y<2026).map(y=>'<label>'+y+'<input min=0 type=number data-year="'+y+'" value="'+data[y]+'"></label>').join('')
-}
-populate()
-try{$('goal').value=localStorage.goal||2200}catch{}
-// The same bookmark works on the linear and 2027 predictors. It reads only
+const snapshot = Object.fromEntries([46, 44, 34, 56, 37, 123, 131, 176, 220, 190, 291, 268, 294, 336, 374, 344, 366, 314, 386, 400, 433, 512, 438, 519, 373, 531, 609, 693, 634, 730, 776, 1065, 1453, 2009].map((n,i)=>[1993+i,n]));
+// The same bookmark works on the linear and annual predictors. It reads only
 // the displayed year and count labels and never makes a network request.
 function updateCitations() {
   const page = 'https://buhrman.github.io/citation-predictor/';
@@ -165,12 +173,12 @@ function connectScholar(apply) {
     help.hidden=!on;
     install.hidden=!!lastCheck&&!on;
     byId('help-toggle').setAttribute('aria-expanded',String(on));
-    byId('help-toggle').textContent=on?'Close help':'Bookmark setup & help';
+    byId('help-toggle').textContent=on?'Close help':'Button setup & help';
   }
   function valid(d) {
     if (!d || typeof d!=='object' || Array.isArray(d)) return false;
     const years=Object.keys(d);
-    return years.length>=34 && years.length<=108 &&
+    return years.length>=34 && +years[years.length-1]<=new Date().getFullYear()+1 &&
       years.every((y,i)=>+y===1993+i && Number.isSafeInteger(d[y]) && d[y]>=0 && d[y]<=1000000000);
   }
   function showReading(reading,isNew) {
@@ -207,7 +215,7 @@ function connectScholar(apply) {
     clearInterval(timer);
     popup=profileWindow;
     waiting=true;
-    note('Waiting for Update citations in the Favorites bar above Scholar…');
+    note('Waiting for Update citations on Scholar…');
     popup.focus();
     timer=setInterval(()=>{
       if(!popup.closed)return;
@@ -278,67 +286,162 @@ function connectScholar(apply) {
   readHash();
   window.addEventListener('hashchange',readHash);
 }
+const $ = id => document.getElementById(id);
+const fmt = n => n == null ? '—' : Math.round(n).toLocaleString('en-US');
+const msPerDay = 86400000;
+function localDay() {
+  const d = new Date();
+  return new Date(+d - d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+}
+// Count calendar days independently of clock changes and daylight saving time.
+const daysIn = y => (Date.UTC(y+1,0,1)-Date.UTC(y,0,1))/msPerDay;
+const yearOf = iso => Number(iso.slice(0,4));
+const dayNumber = (iso,y) => 1+(Date.parse(iso)-Date.UTC(y,0,1))/msPerDay;
+// Keep the 2027 preview available before its first January.
+const forecastYear = () => Math.max(2027,yearOf(localDay()));
+let year, previous, totalDays, data, all=true;
+let reading = snapshot, stamp='2026-12-31';
+window.initialScholarLabel='Saved reading · 31 Dec 2026 · 2,009 citations in 2026';
+try { $('goal').value=localStorage.goal||2200; } catch {}
 
+function populate() {
+  year=forecastYear();
+  previous=year-1;
+  totalDays=daysIn(year);
+  data={...reading};
+  document.title=year+' · Harry Buhrman | Citations';
+  $('forecast-title').textContent='Citation forecast · '+year;
+  $('prev-label').textContent=previous+' citations';
+  $('count-label').textContent=year+' citations so far';
+  $('actual-label').textContent=year;
+  $('prev').value=data[previous]??'';
+  $('count').value=data[year]??'';
+  const date=$('day');
+  date.min=year+'-01-01';
+  date.max=year+'-12-31';
+  const requested=data[year]!=null && yearOf(stamp)===year ? stamp : localDay();
+  date.value=requested<date.min ? date.min : requested>date.max ? date.max : requested;
+  $('elapsed').max=totalDays;
+  $('history').innerHTML=Object.keys(data).filter(y=>y<previous).map(y=>
+    '<label>'+y+'<input min="0" type="number" data-year="'+y+'" value="'+data[y]+'"></label>'
+  ).join('');
+  $('explanation').textContent='Before the first reading, the estimate uses the daily rate from '+previous+
+    '. During '+year+', the forecast combines your observed count with 60 days at the previous year’s daily rate and applies the blended rate to the remaining days. The linear forecast uses only this year’s pace. Both include the selected day. '+year+
+    ' has '+totalDays+' days. Google Scholar can add or revise counts later.';
+  render();
+}
+function comparison(label,n,base) {
+  const diff=n-base;
+  return '<div><small>'+label+'</small><b class="'+(diff<0?'down':'up')+'">'+
+    percentChange(n,base)+'</b>'+fmt(Math.abs(diff))+(diff<0?' fewer':diff>0?' more':' change in')+
+    ' citations<small>'+fmt(n)+' vs '+fmt(base)+'</small></div>';
+}
+const percentChange=(n,base)=>base?((n-base)/base*100).toLocaleString('en-US',{signDisplay:'exceptZero',maximumFractionDigits:1})+'%':'—';
+function render() {
+  const valid=[...document.querySelectorAll('input')].every(t=>t.validity.valid&&(['count','prev'].includes(t.id)||t.value!==''));
+  for(const el of document.querySelectorAll('article,section:not(.row)'))el.style.opacity=valid?1:.35;
+  if(!valid){$('result').textContent='—';$('mode').textContent='Check your inputs';return}
+  const p=$('prev').value==='' ? null : +$('prev').value;
+  if(p==null)delete data[previous];else data[previous]=p;
+  const hasCount=$('count').value!=='', c=+$('count').value, g=+$('goal').value;
+  const days=hasCount?dayNumber($('day').value,year):0;
+  const left=totalDays-days;
+  const linear=days?Math.round(c*totalDays/days):null;
+  const forecast=p==null ? linear : Math.round(c+left*(c+60*p/daysIn(previous))/(days+60));
+  const baselineIncomplete=yearOf(stamp)===previous && stamp!==previous+'-12-31' && reading[previous]===p;
+  const baseline=String(previous)+(baselineIncomplete?' so far':'');
+  $('mode').textContent=forecast==null?'Waiting for a reading':!days?'Starting estimate':!left?'Year-end total':p==null?'Linear forecast':'Year-end forecast';
+  $('result').textContent=fmt(forecast);
+  $('change').textContent=p==null?'Import your Scholar chart or enter the '+previous+' count':
+    days?percentChange(forecast,p)+' vs '+baseline+' ('+fmt(p)+')':'Based on '+baseline;
+  const completeHistory=p!=null && Object.keys(data).filter(y=>+y<year).length===year-1993;
+  const career=Object.entries(data).reduce((sum,[y,n])=>+y<year?sum+n:sum,0);
+  $('metrics').innerHTML='Linear forecast &nbsp; '+fmt(linear)+
+    '<br>Career citations recorded &nbsp; '+fmt(completeHistory?career+c:null)+
+    '<br>Estimated career total at year-end &nbsp; '+fmt(completeHistory?career+forecast:null);
+  const items=[];
+  if(p!=null && data[previous-1]!=null)items.push(comparison(baseline+' vs full '+(previous-1),p,data[previous-1]));
+  if(days && p!=null){
+    items.push(comparison(year+(left?' forecast':'')+' vs '+baseline,forecast,p));
+    if(left)items.push(comparison(year+' linear vs '+baseline,linear,p));
+  } else {
+    items.push('<div><small>'+year+' vs '+previous+'</small><p>'+
+      (p==null?'Update citations to load the '+previous+' count.':'Waiting for the first '+year+' reading.')+'</p></div>');
+  }
+  $('comparisons').innerHTML=items.join('');
+  const elapsed=days||Math.max(0,Math.min(totalDays,dayNumber(localDay(),year)));
+  $('elapsed').value=elapsed;
+  $('percent').textContent=(elapsed*100/totalDays).toFixed(1)+'% of '+year+' · '+elapsed+' of '+totalDays+' days';
+  $('formula').textContent=days?'Linear projection through '+$('day').value+' · '+fmt(c)+' ÷ '+days+' × '+totalDays+' = '+fmt(linear):'The linear projection starts with your first '+year+' reading.';
+  const remaining=totalDays-elapsed;
+  $('pace').textContent=c>=g?'Goal reached':!hasCount&&elapsed?'Annual goal · '+fmt(g)+' citations':remaining?fmt(g-c)+' to goal · '+((g-c)*7/remaining).toFixed(1)+' per week needed':fmt(g-c)+' short of goal';
+  $('meter').max=g;
+  $('meter').value=c;
+  drawChart(p,c,forecast,days,left);
+}
+function drawChart(p,c,f,days,left) {
+  const years=Object.keys(data).map(Number).filter(y=>y<year&&(all||y>=year-9)).concat(year);
+  const max=400*Math.ceil(Math.max(1,f??0,...years.slice(0,-1).map(y=>data[y]))/400);
+  const chart=$('chart');
+  chart.replaceChildren();
+  chart.style.gap=Math.min(1,28/years.length)+'%';
+  for(let i=0;i<=4;i++) {
+    const tick=document.createElement('span');
+    tick.className='tick';
+    tick.style.bottom=25*i+'%';
+    tick.textContent=fmt(max*i/4);
+    chart.append(tick);
+  }
+  const stride=all?Math.max(5,5*Math.ceil(years.length/50)):1;
+  for(const y of years) {
+    const now=y===year, n=now?f:data[y], b=document.createElement('div');
+    b.className='bar';
+    b.tabIndex=0;
+    b.style.height=100*(n??0)/max+'%';
+    if(now)b.style.background='linear-gradient(to top,#10b981 '+100*c/(f||1)+'%,#f59e0b 0)';
+    b.title=now&&days?y+' · '+fmt(c)+' recorded / '+fmt(f)+' year-end':y+' · '+(n==null?'No reading':fmt(n)+(now&&left?' estimated':' citations'));
+    b.setAttribute('aria-label',b.title);
+    b.onfocus=b.onmouseenter=b.onclick=()=>$('hint').textContent=b.title;
+    if(now || (y%stride===0 && (!all || year-y>1)))b.innerHTML='<span>′'+String(y).slice(-2)+'</span>';
+    chart.append(b);
+  }
+  $('hint').textContent=previous+' · '+fmt(p)+'   /   '+year+' · '+fmt(f)+(left&&f!=null?' estimated':'');
+}
+populate();
 connectScholar((counts,asOf)=>{
-  data=counts;
-  date=localDay();
+  reading=counts;
   stamp=asOf;
   populate();
-  render();
-  if(data[2027]!=null)return fmt(data[2027])+' citations in 2027';
-  return fmt(data[2026])+' in 2026'+(stamp>='2027'?' · No 2027 bar yet':'');
-})
-$('range').onclick=()=>{all=!all;$('range').textContent=all?'Recent years':'All years';render()}
+  if(data[year]!=null)return fmt(data[year])+' citations in '+year;
+  const last=Object.keys(data).at(-1);
+  return fmt(data[last])+' in '+last+(yearOf(stamp)>=year?' · No '+year+' bar yet':'');
+});
+$('range').onclick=()=>{all=!all;$('range').textContent=all?'Recent years':'All years';render()};
 document.addEventListener('input',e=>{
- const t=e.target
- if(t.dataset.year&&t.validity.valid)data[t.dataset.year]=+t.value
- if(t.id==='goal'){try{localStorage.goal=t.value}catch{}}
- else if(t.id!=='paste'){$('status').dataset.tone='edited';$('status').textContent='Manual edit · use the Scholar bookmark to import again'}
- render()
-})
-function render(){
- const valid=[...document.querySelectorAll('input')].every(t=>t.validity.valid&&(t.id==='count'||t.value!==''))
- for(const el of document.querySelectorAll('article,section:not(.row)'))el.style.opacity=valid?1:.35
- if(!valid){$('result').textContent='—';$('mode').textContent='Check your inputs';return}
- const p=data[2026]=+$('prev').value,c=+$('count').value,g=+$('goal').value
- const days=$('count').value===''?0:1+($('day').valueAsNumber-Date.UTC(2027,0,1))/86400000,left=365-days
- const f=Math.round(c+left*(c+60*p/365)/(days+60))
- $('mode').textContent=!days?'Starting estimate':left?'Year-end forecast':'Year-end total'
- $('result').textContent=fmt(f)
- const linear=days?Math.round(c*365/days):null
- const career=Object.entries(data).reduce((sum,[y,n])=>y<2027?sum+n:sum,0)
- const pct=(n,base)=>base?((n-base)/base*100).toLocaleString('en-US',{signDisplay:'exceptZero',maximumFractionDigits:1})+'%':'—'
- function comparison(label,n,base){
- const diff=n-base
- return '<div><small>'+label+'</small><b class="'+(diff<0?'down':'up')+'">'+pct(n,base)+'</b>'+fmt(Math.abs(diff))+(diff<0?' fewer':diff>0?' more':' change in')+' citations<small>'+fmt(n)+' vs '+fmt(base)+'</small></div>'
- }
- $('comparisons').innerHTML=comparison('2026'+(stamp<'2027'?' so far':'')+' vs full 2025',p,data[2025])+(days?comparison('2027'+(left?' forecast':'')+' vs 2026',f,p)+(left?comparison('2027 linear vs 2026',linear,p):''):'<div><small>2027 vs 2026</small><p>Waiting for the first 2027 reading.</p></div>')
- $('change').textContent=days?pct(f,p)+' vs 2026 ('+fmt(p)+')':'Based on the 2026 count'
- $('metrics').innerHTML='Linear forecast &nbsp; '+(days?fmt(linear):'—')+'<br>Career citations recorded &nbsp; '+fmt(career+c)+'<br>Estimated career total at year-end &nbsp; '+fmt(career+f)
- const elapsed=Math.max(0,Math.min(365,1+(Date.parse(date)-Date.UTC(2027,0,1))/86400000))
- $('elapsed').value=days||elapsed
- $('percent').textContent=((days||elapsed)*100/365).toFixed(1)+'% of 2027 · '+(days||elapsed)+' of 365 days'
- $('formula').textContent=days?'Linear projection through '+$('day').value+' · '+fmt(c)+' ÷ '+days+' × 365 = '+fmt(linear):'The linear projection starts with your first 2027 reading.'
- $('pace').textContent=c>=g?'Goal reached':left?fmt(g-c)+' to goal · '+((g-c)*7/left).toFixed(1)+' per week needed':fmt(g-c)+' short of goal'
- $('meter').max=g;$('meter').value=c
- const years=Object.keys(data).map(Number).filter(y=>y<2027&&(all||y>=2018)).concat(2027)
- const max=400*Math.ceil(Math.max(1,f,...years.slice(0,-1).map(y=>data[y]))/400)
- $('chart').replaceChildren()
- for(let i=0;i<=4;i++){
- const tick=document.createElement('span')
- tick.className='tick';tick.style.bottom=25*i+'%';tick.textContent=fmt(max*i/4);$('chart').append(tick)
- }
- for(const y of years){
- const now=y===2027,n=now?f:data[y],b=document.createElement('div')
- b.className='bar';b.tabIndex=0;b.style.height=100*n/max+'%'
- if(now)b.style.background='linear-gradient(to top,#10b981 '+100*c/(f||1)+'%,#f59e0b 0)'
- b.title=now&&days?y+' · '+fmt(c)+' recorded / '+fmt(f)+' year-end':y+' · '+fmt(n)+(now&&left?' estimated':' citations')
- b.setAttribute('aria-label',b.title)
- b.onfocus=b.onmouseenter=b.onclick=()=>$('hint').textContent=b.title
- if(!all||y%5===0||now)b.innerHTML='<span>′'+String(y).slice(-2)+'</span>'
- $('chart').append(b)
- }
- $('hint').textContent='2026 · '+fmt(p)+'   /   2027 · '+fmt(f)+(left?' estimated':'')
+  const t=e.target;
+  if(t.tagName!=='INPUT')return;
+  if(t.dataset.year&&t.validity.valid)data[t.dataset.year]=+t.value;
+  if(t.id==='goal'){try{if(t.validity.valid&&t.value!=='')localStorage.goal=t.value}catch{}}
+  else {$('status').dataset.tone='edited';$('status').textContent='Manual edit · use Update citations to import again'}
+  render();
+});
+// A tab left open during the holidays must also roll over when it wakes.
+function checkCalendar() {
+  if(year===forecastYear())return;
+  populate();
+  if($('status').dataset.tone==='edited'){
+    $('status').dataset.tone='';
+    $('status').textContent='New year · update from Scholar for a fresh reading';
+  }
 }
-render()
+window.addEventListener('focus',checkCalendar);
+window.addEventListener('pageshow',checkCalendar);
+document.addEventListener('visibilitychange',checkCalendar);
+function scheduleMidnight() {
+  const now=new Date();
+  const next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+  setTimeout(()=>{checkCalendar();scheduleMidnight()},next-now+500);
+}
+scheduleMidnight();
+
 </script></html>
